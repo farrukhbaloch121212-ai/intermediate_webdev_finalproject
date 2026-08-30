@@ -1,20 +1,23 @@
-function calculateInterest() {
-    // Converting inputs to numbers prevents TypeErrors in the math logic
-    let principal = Number(document.getElementById('principal').value);
-    let rate = Number(document.getElementById('rate').value);
-    let time = Number(document.getElementById('time').value);
-    
-    if (isNaN(principal) || isNaN(rate) || isNaN(time)) {
-        document.getElementById('result').innerText = "Please enter valid numbers.";
-        return;
-    }
-    
-    let interest = (principal * rate * time) / 100;
-    document.getElementById('result').innerText = "Interest: $" + interest.toFixed(2);
-    return interest;
-}
+const { calculateInterest } = require('../script.js');
 
-// Export for Jasmine testing
-if (typeof module !== 'undefined') {
-    module.exports = { calculateInterest };
-}
+describe("Interest Rate Calculator", function() {
+    it("should calculate simple interest correctly", function() {
+        document = {
+            getElementById: function(id) {
+                const values = { principal: "1000", rate: "5", time: "2" };
+                return { value: values[id], innerText: "" };
+            }
+        };
+        expect(calculateInterest()).toEqual(100);
+    });
+
+    it("should handle zero interest rate correctly", function() {
+        document = {
+            getElementById: function(id) {
+                const values = { principal: "1000", rate: "0", time: "2" };
+                return { value: values[id], innerText: "" };
+            }
+        };
+        expect(calculateInterest()).toEqual(0);
+    });
+});
